@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestBudget — Monthly Reports</title>
+<meta name="description" content="Six months of income against spending, a category breakdown and the lessons worth carrying into next month.">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-page="reports">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Nest<span>Budget</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="budget.html">Budgets</a>
+      <a href="bills.html">Bills</a>
+      <a href="reports.html" aria-current="page">Reports</a>
+      <a href="goals.html">Goals</a>
+    </nav>
+    <span class="household">The Hartley household · 2 adults, 2 children</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Monthly report</h1>
+    <p>One month is a snapshot; six months is a pattern. This report compares income and spending across the last half-year, breaks the current month down by category, and names the few things worth changing next month.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="field">
+      <label for="monthSelect">Month in detail</label>
+      <select id="monthSelect"></select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Income vs spending — June to November 2026</h2><span class="hint">Teal: income · Coral: spending</span></div>
+    <div id="reportChart"></div>
+    <div id="reportSummary"></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-head"><h2>Where <span id="reportMonthLabel">November 2026</span> went</h2><a href="budget.html">Adjust budgets →</a></div>
+    <table>
+      <thead><tr><th>Category</th><th class="num">Spent</th><th class="num">Share</th><th class="num">Limit</th><th class="num">Status</th></tr></thead>
+      <tbody id="categoryTable"></tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h2>What this month teaches</h2>
+    <ol class="tips" id="insights"></ol>
+  </div>
+</main>
+
+<footer class="footer">
+  Figures come from the household's own transactions — add one and the report changes with it. <a href="goals.html">Put the leftover toward a goal →</a>
+</footer>
+</body>
+</html>

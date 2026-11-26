@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestBudget — Bills &amp; Due Dates</title>
+<meta name="description" content="Every regular bill in one list, with due dates, amounts and what is still to pay this month.">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-page="bills">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Nest<span>Budget</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="budget.html">Budgets</a>
+      <a href="bills.html" aria-current="page">Bills</a>
+      <a href="reports.html">Reports</a>
+      <a href="goals.html">Goals</a>
+    </nav>
+    <span class="household">The Hartley household · 2 adults, 2 children</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Bills &amp; due dates</h1>
+    <p>Late fees are the most expensive part of any household budget — and the easiest to avoid. Every regular bill for November is here, with what is paid, what is overdue, and what is still to come.</p>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card stat">
+      <div class="label">Bills due in November</div>
+      <div class="value" id="billTotal">$0</div>
+      <div class="sub">10 regular bills</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Already paid</div>
+      <div class="value pos" id="billPaid">$0</div>
+      <div class="sub">5 bills settled</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Still to pay</div>
+      <div class="value neg" id="billLeft">$0</div>
+      <div class="sub">due before the month ends</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-head"><h2>November bills</h2><span class="hint">Today is 26 November 2026</span></div>
+    <div id="billList"></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h2>Add a regular bill</h2>
+    <p class="hint">A bill that comes every month — rent, a subscription, a loan — belongs here so it is never forgotten.</p>
+    <form id="addBillForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="billName">Bill name</label>
+          <input id="billName" name="billName" type="text" placeholder="e.g. Home insurance" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label for="billAmount">Amount ($)</label>
+          <input id="billAmount" name="billAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="billDay">Due day of the month</label>
+          <input id="billDay" name="billDay" type="number" min="1" max="31" placeholder="15" required>
+        </div>
+        <div class="field">
+          <label for="billCategory">Category</label>
+          <select id="billCategory" name="billCategory">
+            <option value="housing">Housing</option>
+            <option value="groceries">Groceries</option>
+            <option value="utilities" selected>Utilities</option>
+            <option value="transport">Transport</option>
+            <option value="dining">Dining out</option>
+            <option value="health">Health</option>
+            <option value="kids">Kids &amp; school</option>
+            <option value="fun">Fun &amp; leisure</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit">Add bill</button>
+    </form>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h2>Never miss one again</h2>
+    <ol class="tips">
+      <li><b>Pay the big ones first.</b> The mortgage and the school fees are most of the month's bills; settling them early leaves the small ones easy.</li>
+      <li><b>Overdue means today, not next week.</b> Two bills are already past their date — mobile phones and car insurance, both due on the 18th.</li>
+      <li><b>Match bills to payday.</b> The household is paid on the 1st and the 15th; bills due just after those dates are the least likely to bounce.</li>
+    </ol>
+  </div>
+</main>
+
+<footer class="footer">
+  Mark a bill paid and it stays paid — the list remembers until next month. <a href="index.html">Back to the dashboard →</a>
+</footer>
+</body>
+</html>

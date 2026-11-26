@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestBudget — Transactions</title>
+<meta name="description" content="Every dollar in and out: add, filter and review the household's transactions.">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-page="transactions">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Nest<span>Budget</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html" aria-current="page">Transactions</a>
+      <a href="budget.html">Budgets</a>
+      <a href="bills.html">Bills</a>
+      <a href="reports.html">Reports</a>
+      <a href="goals.html">Goals</a>
+    </nav>
+    <span class="household">The Hartley household · 2 adults, 2 children</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Transactions</h1>
+    <p>Everything in and out for <span id="txMonthLabel">November 2026</span>. Add a purchase the moment it happens — the dashboard totals update with it, so the month is never a surprise at the end.</p>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card stat">
+      <div class="label">Money in (shown)</div>
+      <div class="value pos" id="txIncome">$0.00</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Money out (shown)</div>
+      <div class="value" id="txSpent">$0.00</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Net (shown)</div>
+      <div class="value" id="txNet">$0.00</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h2>Add a transaction</h2>
+    <p class="hint">A coffee, a bill, a paycheque — record it here and it counts everywhere at once.</p>
+    <form id="addTxForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="txDate">Date</label>
+          <input id="txDate" name="date" type="date" value="2026-11-26" required>
+        </div>
+        <div class="field">
+          <label for="txKind">Type</label>
+          <select id="txKind" name="kind">
+            <option value="expense">Spending</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="txDesc">What was it?</label>
+          <input id="txDesc" name="desc" type="text" placeholder="e.g. Weekly shop — GreenMart" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="txAmount">Amount ($)</label>
+          <input id="txAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="txCategory">Category</label>
+        <select id="txCategory" name="category">
+          <option value="housing">Housing</option>
+          <option value="groceries" selected>Groceries</option>
+          <option value="utilities">Utilities</option>
+          <option value="transport">Transport</option>
+          <option value="dining">Dining out</option>
+          <option value="health">Health</option>
+          <option value="kids">Kids &amp; school</option>
+          <option value="fun">Fun &amp; leisure</option>
+        </select>
+      </div>
+      <button type="submit">Add transaction</button>
+      <span class="hint" id="addTxNote" style="margin-left:0.75rem"></span>
+    </form>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-head"><h2>All transactions</h2><span class="hint" id="txCount"></span></div>
+    <div class="toolbar">
+      <div class="field">
+        <label for="monthSelect">Month</label>
+        <select id="monthSelect"></select>
+      </div>
+      <div class="field">
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory">
+          <option value="all">All categories</option>
+          <option value="housing">Housing</option>
+          <option value="groceries">Groceries</option>
+          <option value="utilities">Utilities</option>
+          <option value="transport">Transport</option>
+          <option value="dining">Dining out</option>
+          <option value="health">Health</option>
+          <option value="kids">Kids &amp; school</option>
+          <option value="fun">Fun &amp; leisure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterKind">Type</label>
+        <select id="filterKind">
+          <option value="all">Income &amp; spending</option>
+          <option value="income">Income only</option>
+          <option value="expense">Spending only</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterSearch">Search</label>
+        <input id="filterSearch" type="search" placeholder="e.g. GreenMart">
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Date</th><th>What</th><th class="hide-phone">Category</th><th class="num">Amount</th><th class="num">Remove</th></tr></thead>
+      <tbody id="txTable"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer class="footer">
+  NestBudget keeps every figure in your browser — nothing is sent anywhere. <a href="index.html">Back to the dashboard →</a>
+</footer>
+</body>
+</html>

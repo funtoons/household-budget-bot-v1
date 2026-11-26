@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestBudget — Household Budget Dashboard</title>
+<meta name="description" content="NestBudget helps a household see where its money goes: income, spending, budgets, bills and savings goals, all in one place.">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-page="dashboard">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Nest<span>Budget</span></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="budget.html">Budgets</a>
+      <a href="bills.html">Bills</a>
+      <a href="reports.html">Reports</a>
+      <a href="goals.html">Goals</a>
+    </nav>
+    <span class="household">The Hartley household · 2 adults, 2 children</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Your money, at a glance</h1>
+    <p>November is nearly done and the household is <b>$2,957 ahead</b> — money in minus money out.
+    Pick a month below to look back, or add today's spending and watch the totals move.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="field">
+      <label for="monthSelect">Month</label>
+      <select id="monthSelect"></select>
+    </div>
+    <a class="btn secondary" href="transactions.html">+ Add a transaction</a>
+    <button class="secondary" id="resetData" type="button">Reset sample data</button>
+  </div>
+
+  <div class="grid grid-4">
+    <div class="card stat">
+      <div class="label">Money in · <span id="monthLabel">November 2026</span></div>
+      <div class="value pos" id="statIncome">$0</div>
+      <div class="sub" id="statSub">of $0 coming in</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Money out</div>
+      <div class="value" id="statSpent">$0</div>
+      <div class="sub">across 8 budget categories</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Left over</div>
+      <div class="value pos" id="statLeft">$0</div>
+      <div class="sub">send it to a goal before it drifts away</div>
+    </div>
+    <div class="card stat">
+      <div class="label">Savings rate</div>
+      <div class="value" id="statRate">0%</div>
+      <div class="sub">aim for 20% — this household is ahead of it</div>
+    </div>
+  </div>
+
+  <div class="grid grid-main" style="margin-top:1rem">
+    <div class="card">
+      <div class="card-head"><h2>Where the money went</h2><a href="budget.html">See all budgets →</a></div>
+      <p class="hint">Housing is the biggest slice, as it is for most families. Groceries ran a little over plan this month — the bars on the Budgets page show by how much.</p>
+      <div id="donut"></div>
+      <div class="legend" id="donutLegend"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Budget snapshot</h2><a href="budget.html">All budgets →</a></div>
+      <div id="budgetSnapshot"></div>
+    </div>
+  </div>
+
+  <div class="grid grid-main" style="margin-top:1rem">
+    <div class="card">
+      <div class="card-head"><h2>Income vs spending, last 6 months</h2><a href="reports.html">Full report →</a></div>
+      <div id="trendChart"></div>
+      <p class="hint" id="trendNote"></p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Bills still to pay</h2><a href="bills.html">All bills →</a></div>
+      <div id="upcomingBills"></div>
+      <h3 style="margin-top:1.1rem">Top savings goal</h3>
+      <div id="goalTeaser"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-head"><h2>Recent transactions</h2><a href="transactions.html">All transactions →</a></div>
+    <table>
+      <thead><tr><th>Date</th><th>What</th><th class="hide-phone">Category</th><th class="num">Amount</th><th class="num">Remove</th></tr></thead>
+      <tbody id="recentTable"></tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <h2>Three habits that keep this household ahead</h2>
+    <ol class="tips">
+      <li><b>Pay lands, money moves.</b> On payday, the leftover from last month goes straight to the emergency fund — before it can be spent.</li>
+      <li><b>Shop from a list.</b> The weekly shop is the one category that ran over this month; a meal plan before the shop is the fix, not a smaller shop.</li>
+      <li><b>One number a week.</b> A five-minute check every Sunday — what came in, what went out, what is due — is enough to stay in control.</li>
+    </ol>
+  </div>
+</main>
+
+<footer class="footer">
+  NestBudget is a demo household budget site with sample figures for the Hartley family — your own numbers replace them as you add transactions, bills and goals. All data stays in your browser.
+</footer>
+</body>
+</html>

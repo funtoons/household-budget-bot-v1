@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestBudget — Budgets by Category</title>
+<meta name="description" content="A monthly limit for every part of household spending, with a live progress bar against what has actually been spent.">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-page="budget">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">Nest<span>Budget</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="budget.html" aria-current="page">Budgets</a>
+      <a href="bills.html">Bills</a>
+      <a href="reports.html">Reports</a>
+      <a href="goals.html">Goals</a>
+    </nav>
+    <span class="household">The Hartley household · 2 adults, 2 children</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Budgets by category</h1>
+    <p>A budget is a plan you can see. Each category has a monthly limit; the bar shows what is spent, and the number under it shows what is left — or how far over it has gone. Change any limit and the whole household plan updates.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="field">
+      <label for="monthSelect">Month</label>
+      <select id="monthSelect"></select>
+    </div>
+    <div class="field" style="flex:2">
+      <label>Total planned vs spent</label>
+      <div style="font-size:1.25rem;font-weight:800" id="budgetTotal">$0 of $0 planned</div>
+    </div>
+  </div>
+
+  <div id="budgetNotice"></div>
+
+  <div class="grid grid-2" id="budgetList"></div>
+
+  <div class="card" style="margin-top:1rem">
+    <h2>How to set a limit that sticks</h2>
+    <ol class="tips">
+      <li><b>Start from last month, not from zero.</b> Look at what a category really cost — the Reports page has the last six months — then trim 5–10%, not half.</li>
+      <li><b>One over-budget category is normal.</b> Groceries and transport both ran over in <span id="budgetMonthLabel">November 2026</span>; move the difference from a category with room left, instead of pretending it did not happen.</li>
+      <li><b>Keep the fun money.</b> A budget with nothing for a film night or a takeaway is a budget the family quietly abandons.</li>
+    </ol>
+  </div>
+</main>
+
+<footer class="footer">
+  Limits are saved in your browser, so they are still here next month. <a href="reports.html">See the six-month report →</a>
+</footer>
+</body>
+</html>
